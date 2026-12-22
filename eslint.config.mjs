@@ -8,6 +8,7 @@ export default defineConfig([
   globalIgnores([
     ".next/**",
     ".open-next/**",
+    ".wrangler/**",
     "cloudflare-env.d.ts",
     "apps-script/**",
   ]),
