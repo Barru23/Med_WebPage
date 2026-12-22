@@ -1,7 +1,9 @@
 import Link from "next/link";
 import PendingDot from "@/components/Pending";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { getT, pick, isLocale, type Locale } from "@/lib/i18n";
+import { publicMetadata } from "@/lib/seo";
 import {
   getDepartmentBySlug,
   LAST_PLACES_THRESHOLD,
@@ -12,6 +14,26 @@ import SeamWord from "@/components/SeamWord";
 import { Stamp, MarkerNote } from "@/components/marks";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) return {};
+  const data = await getDepartmentBySlug(slug);
+  if (!data) return {};
+  const t = getT(locale);
+  const name = pick(data.department, "name", locale);
+  return publicMetadata({
+    locale,
+    path: `/d/${data.department.slug}`,
+    title: t("meta.departmentTitle").replace("{name}", () => name),
+    description: t("meta.departmentDescription").replace("{name}", () => name),
+    image: data.department.photo_url,
+  });
+}
 
 export default async function DepartmentPage({
   params,
@@ -34,12 +56,12 @@ export default async function DepartmentPage({
   )?.id;
 
   return (
-    <div className="pb-16">
+    <div className="overflow-x-clip pb-16">
       {/* Back to the contact sheet. */}
       <div className="px-5 pt-4">
         <Link
           href={`/${locale}`}
-          className="press inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-ink/70 outline-none hover:text-signal focus-visible:ring-2 focus-visible:ring-signal"
+          className="press -my-2 inline-flex py-2 items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-ink/70 outline-none hover:text-signal focus-visible:ring-2 focus-visible:ring-signal"
         >
           ← {t("department.back")}
           <PendingDot />
@@ -51,9 +73,11 @@ export default async function DepartmentPage({
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-signal">
           {t("department.activities")}
         </p>
-        <SeamWord className="mt-2 text-[clamp(3rem,18vw,9rem)] tracking-tight text-ink">
-          {name}
-        </SeamWord>
+        <h1>
+          <SeamWord className="mt-2 text-[clamp(3rem,18vw,9rem)] tracking-tight text-ink">
+            {name}
+          </SeamWord>
+        </h1>
       </header>
 
       {activities.length === 0 ? (

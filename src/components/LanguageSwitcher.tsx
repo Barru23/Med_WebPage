@@ -5,8 +5,10 @@ import { locales, localeLabels, type Locale } from "@/lib/locales";
 
 export default function LanguageSwitcher({
   currentLocale,
+  label,
 }: {
   currentLocale: Locale;
+  label: string;
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -22,19 +24,20 @@ export default function LanguageSwitcher({
   }
 
   return (
-    <nav aria-label="Language" className="flex items-center font-mono text-xs">
+    <nav aria-label={label} className="flex items-center font-mono text-xs">
       {locales.map((loc, i) => (
         <span key={loc} className="flex items-center">
-          {i > 0 && <span className="px-1 text-sand">/</span>}
+          {i > 0 && <span aria-hidden className="text-sand">/</span>}
           <button
             type="button"
             onClick={() => switchTo(loc)}
             aria-current={loc === currentLocale ? "true" : undefined}
-            className={
+            // 44px tall to the thumb; the negative margin keeps the header as is.
+            className={`-my-3.5 min-h-11 min-w-6 ${
               loc === currentLocale
                 ? "text-signal"
                 : "text-ink/70 transition-colors hover:text-ink"
-            }
+            }`}
           >
             {localeLabels[loc]}
           </button>

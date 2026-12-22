@@ -1,8 +1,24 @@
 {
   "brand": "XIVARRI",
   "tagline": "14a promoció de Medicina · UdG",
+  "meta": {
+    "homeTitle": "XIVARRI · Entrades i activitats de Medicina UdG, Girona",
+    "homeDescription": "Entrades, sortides, festes i marxandatge de XIVARRI, la 14a promoció de Medicina de la Universitat de Girona. Compra en línia, sense crear cap compte.",
+    "departmentTitle": "{name} · XIVARRI, Medicina UdG Girona",
+    "departmentDescription": "{name} de XIVARRI, la 14a promoció de Medicina de la Universitat de Girona. Consulta què hi ha obert i compra en línia.",
+    "activityTitle": "{name} · XIVARRI, Medicina UdG",
+    "activityDescription": "{name}, de XIVARRI, la 14a promoció de Medicina de la Universitat de Girona. Compra en línia, sense crear cap compte.",
+    "ticketTitle": "La teva entrada · XIVARRI",
+    "orderTitle": "La teva comanda · XIVARRI"
+  },
+  "a11y": {
+    "skip": "Salta al contingut",
+    "language": "Idioma",
+    "departments": "Departaments",
+    "legal": "Informació legal",
+    "instagram": "Instagram de XIVARRI (s'obre en una pestanya nova)"
+  },
   "home": {
-    "contactSheet": "Full de contactes",
     "onSaleNow": "En venda ara",
     "nothingOnSale": "Res en venda ara mateix",
     "noOpenActivities": "cap activitat oberta",
@@ -19,12 +35,10 @@
   "activity": {
     "modalitats": "Modalitats",
     "yourDetails": "Les teves dades",
-    "detailsNote": "T'ho demanarem al pagament",
     "buy": "Compra l'entrada",
     "addTicket": "Afegir una altra entrada",
     "buyerName": "Nom i cognoms",
     "buyerPhone": "Telèfon",
-    "comingSoon": "Disponible aviat",
     "soldOut": "Exhaurit",
     "lastPlaces": "últimes places",
     "when": "Quan",
@@ -46,7 +60,8 @@
     "privacyLink": "política de privacitat",
     "sensitiveConsent": "Accepto explícitament el tractament de les dades sensibles indicades per organitzar aquesta activitat.",
     "addOne": "Afegeix-ne una",
-    "removeOne": "Treu-ne una"
+    "removeOne": "Treu-ne una",
+    "sending": "Enviant…"
   },
   "type": {
     "event": "Activitat",
@@ -60,9 +75,7 @@
     "checkedInAt": "Utilitzada",
     "cancelled": "Cancel·lada",
     "refunded": "Reemborsada",
-    "disputed": "Entrada bloquejada",
-    "buyer": "Comprador",
-    "code": "Codi"
+    "disputed": "Entrada bloquejada"
   },
   "order": {
     "title": "La teva comanda",

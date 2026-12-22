@@ -12,9 +12,11 @@ export interface DepartmentNavItem {
 export default function DepartmentNav({
   locale,
   departments,
+  label,
 }: {
   locale: string;
   departments: DepartmentNavItem[];
+  label: string;
 }) {
   const pathname = usePathname();
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
@@ -49,7 +51,7 @@ export default function DepartmentNav({
   if (isHome) return null;
 
   return (
-    <nav aria-label="Departaments" className="overflow-x-auto px-5 pb-2">
+    <nav aria-label={label} className="overflow-x-auto px-5 pb-2">
       <div
         ref={navRef}
         className="relative mx-auto flex w-max min-w-full items-center justify-center gap-1 pb-3"

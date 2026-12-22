@@ -21,6 +21,11 @@ export default async function LocaleLayout({
     <div className="flex min-h-dvh flex-col">
       <SiteHeader
         locale={locale}
+        labels={{
+          departments: t("a11y.departments"),
+          instagram: t("a11y.instagram"),
+          language: t("a11y.language"),
+        }}
         departments={departments.map((department) => ({
           slug: department.slug,
           name:
@@ -38,12 +43,12 @@ export default async function LocaleLayout({
         </p>
         {/* Stripe checks that a site selling to the public says who is selling
             and on what terms, so these are not only a legal obligation. */}
-        <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+        <nav aria-label={t("a11y.legal")} className="mt-2 flex flex-wrap gap-x-4">
           {LEGAL_NAV.map((item) => (
             <Link
               key={item.slug}
               href={`/${locale}/legal/${item.slug}`}
-              className="outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-signal"
+              className="inline-block py-1 outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-signal"
             >
               {item.label}
             </Link>

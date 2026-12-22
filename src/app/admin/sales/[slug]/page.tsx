@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSales } from "@/lib/admin/queries";
+import { STATUS_LABELS } from "@/lib/admin/labels";
 import { formatDate, formatPrice } from "@/lib/format";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { liveSheetUrl, sheetTabName } from "@/lib/sheet";
@@ -9,13 +10,6 @@ import ResyncButton from "./ResyncButton";
 import { requireAdminPage } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
-
-const STATUS_LABELS: Record<string, string> = {
-  pending: "Pendent",
-  paid: "Pagat",
-  cancelled: "Cancel·lat",
-  refunded: "Reemborsat",
-};
 
 export default async function SalesPage({
   params,

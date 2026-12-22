@@ -1,19 +1,23 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getT, isLocale, type Locale } from "@/lib/i18n";
+import type { Metadata } from "next";
+import { defaultLocale, getT, isLocale, pick, type Locale } from "@/lib/i18n";
 import { getOrderReceipt } from "@/lib/queries";
 import PendingRefresh from "./PendingRefresh";
 
 export const dynamic = "force-dynamic";
 
-function pickField(
-  row: Record<string, string | null>,
-  base: string,
-  locale: Locale,
-): string {
-  const localized = row[`${base}_${locale}`];
-  if (typeof localized === "string" && localized.trim() !== "") return localized;
-  return row[`${base}_ca`] ?? "";
+// Buyer names live here: keep it out of search engines.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: getT(isLocale(locale) ? locale : defaultLocale)("meta.orderTitle"),
+    robots: { index: false, follow: false },
+  };
 }
 
 export default async function OrderReceiptPage({
@@ -35,15 +39,7 @@ export default async function OrderReceiptPage({
     );
   }
 
-  const activityTitle = pickField(
-    {
-      activity_title_ca: order.activity_title_ca,
-      activity_title_es: order.activity_title_es,
-      activity_title_en: order.activity_title_en,
-    },
-    "activity_title",
-    l,
-  );
+  const activityTitle = pick(order, "activity_title", l);
   const state = order.dispute_status === "open" ? "disputed" : order.status;
   const pending = state === "pending";
   const statusKey = `order.${state}Banner`;
@@ -74,15 +70,7 @@ export default async function OrderReceiptPage({
       </h2>
       <ul className="mt-3 divide-y divide-sand border-y border-sand">
         {order.items.map((item) => {
-          const variantName = pickField(
-            {
-              variant_name_ca: item.variant_name_ca,
-              variant_name_es: item.variant_name_es,
-              variant_name_en: item.variant_name_en,
-            },
-            "variant_name",
-            l,
-          );
+          const variantName = pick(item, "variant_name", l);
           return (
             <li key={item.ticket_code} className="flex items-center justify-between gap-3 py-3">
               <span className="font-body text-ink">

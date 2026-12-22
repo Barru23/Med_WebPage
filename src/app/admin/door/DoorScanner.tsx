@@ -91,7 +91,7 @@ export default function DoorScanner() {
 
   if (resultState) {
     const { result } = resultState;
-    const tone = !result.ok ? "bg-signal" : result.already ? "bg-deep" : "bg-ink";
+    const tone = !result.ok ? "bg-signal" : result.already ? "bg-deep" : "bg-valid";
     return (
       <div aria-live="assertive" className={`flex min-h-[70vh] flex-col items-center justify-center gap-4 ${tone} p-6 text-center text-bone`}>
         <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-80">

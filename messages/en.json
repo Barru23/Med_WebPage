@@ -1,8 +1,24 @@
 {
   "brand": "XIVARRI",
   "tagline": "14th Medicine class · UdG",
+  "meta": {
+    "homeTitle": "XIVARRI · Tickets and activities, UdG Medicine, Girona",
+    "homeDescription": "Tickets, trips, parties and merch from XIVARRI, the 14th Medicine class of the University of Girona. Buy online, no account needed.",
+    "departmentTitle": "{name} · XIVARRI, UdG Medicine Girona",
+    "departmentDescription": "{name} from XIVARRI, the 14th Medicine class of the University of Girona. See what is open and buy online.",
+    "activityTitle": "{name} · XIVARRI, UdG Medicine",
+    "activityDescription": "{name}, from XIVARRI, the 14th Medicine class of the University of Girona. Buy online, no account needed.",
+    "ticketTitle": "Your ticket · XIVARRI",
+    "orderTitle": "Your order · XIVARRI"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "language": "Language",
+    "departments": "Departments",
+    "legal": "Legal information",
+    "instagram": "XIVARRI on Instagram (opens in a new tab)"
+  },
   "home": {
-    "contactSheet": "Contact sheet",
     "onSaleNow": "On sale now",
     "nothingOnSale": "Nothing on sale right now",
     "noOpenActivities": "no open activities",
@@ -19,12 +35,10 @@
   "activity": {
     "modalitats": "Options",
     "yourDetails": "Your details",
-    "detailsNote": "We'll ask for these at checkout",
     "buy": "Buy ticket",
     "addTicket": "Add another ticket",
     "buyerName": "Full name",
     "buyerPhone": "Phone",
-    "comingSoon": "Available soon",
     "soldOut": "Sold out",
     "lastPlaces": "last places",
     "when": "When",
@@ -46,7 +60,8 @@
     "privacyLink": "privacy policy",
     "sensitiveConsent": "I explicitly consent to the processing of the sensitive data provided to organise this activity.",
     "addOne": "Add one",
-    "removeOne": "Remove one"
+    "removeOne": "Remove one",
+    "sending": "Sending…"
   },
   "type": {
     "event": "Activity",
@@ -60,9 +75,7 @@
     "checkedInAt": "Used",
     "cancelled": "Cancelled",
     "refunded": "Refunded",
-    "disputed": "Ticket blocked",
-    "buyer": "Buyer",
-    "code": "Code"
+    "disputed": "Ticket blocked"
   },
   "order": {
     "title": "Your order",

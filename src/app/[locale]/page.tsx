@@ -1,5 +1,7 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { getT, pick, isLocale, type Locale } from "@/lib/i18n";
+import { publicMetadata } from "@/lib/seo";
 import { listDepartments, listOnSale } from "@/lib/queries";
 import { MarkerNote } from "@/components/marks";
 import { notFound } from "next/navigation";
@@ -7,6 +9,22 @@ import BrandLockup from "@/components/BrandLockup";
 import DepartmentGrid from "@/components/DepartmentGrid";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = getT(locale);
+  return publicMetadata({
+    locale,
+    path: "",
+    title: t("meta.homeTitle"),
+    description: t("meta.homeDescription"),
+  });
+}
 
 export default async function HomePage({
   params,
@@ -58,12 +76,12 @@ export default async function HomePage({
               {t("home.nothingOnSale")}
             </p>
           ) : (
-            <ul className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs">
+            <ul className="flex flex-wrap items-baseline gap-x-4 font-mono text-xs">
               {onSale.map((a) => (
                 <li key={a.slug}>
                   <Link
                     href={`/${locale}/a/${a.slug}`}
-                    className="text-ink/70 underline decoration-sand underline-offset-4 outline-none hover:text-ink hover:decoration-signal focus-visible:ring-2 focus-visible:ring-signal"
+                    className="inline-block py-1 text-ink/70 underline decoration-sand underline-offset-4 outline-none hover:text-ink hover:decoration-signal focus-visible:ring-2 focus-visible:ring-signal"
                   >
                     {pick(a, "title", l)}
                   </Link>

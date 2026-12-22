@@ -4,6 +4,7 @@ import { isAdmin } from "@/lib/auth";
 import { logout } from "@/lib/admin/actions/auth";
 
 const NAV = [
+  { href: "/admin/summary", label: "Resum" },
   { href: "/admin/departments", label: "Departaments" },
   { href: "/admin/activities", label: "Activitats" },
   { href: "/admin/door", label: "Porta" },
@@ -25,7 +26,7 @@ export default async function AdminLayout({
     <div className="flex min-h-dvh flex-col bg-bone text-ink">
       <header className="sticky top-0 z-20 border-b border-sand bg-bone">
         <div className="flex items-center justify-between px-4 py-3">
-          <Link href="/admin/departments" className="font-display text-xl tracking-tight">
+          <Link href="/admin/summary" className="font-display text-xl tracking-tight">
             XIVARRI <span className="text-signal">admin</span>
           </Link>
           <form action={logout}>

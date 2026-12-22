@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getT, pick, isLocale, type Locale } from "@/lib/i18n";
 import { getActivityBySlug, LAST_PLACES_THRESHOLD } from "@/lib/queries";
 import { formatDate } from "@/lib/format";
+import { publicMetadata, siteBase, summarise } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { Stamp, MarkerNote } from "@/components/marks";
 import CheckoutForm from "./CheckoutForm";
 import SizeGuideModal from "./SizeGuideModal";
@@ -18,21 +20,21 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  if (!isLocale(locale)) return { title: "XIVARRI" };
+  if (!isLocale(locale)) return {};
   const data = await getActivityBySlug(slug);
-  if (!data) return { title: "XIVARRI" };
+  if (!data) return {};
+  const t = getT(locale);
   const title = pick(data.activity, "title", locale);
-  const description = pick(data.activity, "description", locale).slice(0, 160);
-  return {
-    title: `${title} · XIVARRI`,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      images: data.activity.poster_url ? [data.activity.poster_url] : [],
-    },
-  };
+  return publicMetadata({
+    locale,
+    path: `/a/${data.activity.slug}`,
+    title: t("meta.activityTitle").replace("{name}", () => title),
+    // Most merch has no description yet; the fallback still says what and who.
+    description:
+      summarise(pick(data.activity, "description", locale)) ||
+      t("meta.activityDescription").replace("{name}", () => title),
+    image: data.activity.poster_url,
+  });
 }
 
 export default async function ActivityPage({
@@ -57,13 +59,47 @@ export default async function ActivityPage({
     (v) => v.avail > 0 && v.avail <= LAST_PLACES_THRESHOLD,
   );
 
+  const url = `${await siteBase()}/${locale}/a/${activity.slug}`;
+  const shared = {
+    name: title,
+    url,
+    description: summarise(description, 500) || undefined,
+    image: activity.poster_url ? new URL(activity.poster_url, url).href : undefined,
+    offers: variants.map((v) => ({
+      "@type": "Offer",
+      name: pick(v, "name", l),
+      price: (v.price_cents / 100).toFixed(2),
+      priceCurrency: "EUR",
+      availability: `https://schema.org/${v.avail > 0 ? "InStock" : "SoldOut"}`,
+      url,
+    })),
+  };
+  // An Event needs a date and a place; without both, say nothing.
+  const structured =
+    activity.type === "merch"
+      ? { "@type": "Product", brand: { "@type": "Brand", name: "XIVARRI" }, ...shared }
+      : activity.starts_at && activity.location
+        ? {
+            "@type": "Event",
+            startDate: `${activity.starts_at.slice(0, 19).replace(" ", "T")}Z`,
+            location: {
+              "@type": "Place",
+              name: activity.location,
+              address: activity.location,
+            },
+            organizer: { "@type": "Organization", name: "XIVARRI" },
+            ...shared,
+          }
+        : null;
+
   return (
     <div className="mx-auto max-w-2xl px-5 pb-24">
+      {structured && <JsonLd data={structured} />}
       {/* Breadcrumb back to the department (Cartell). */}
       <div className="pt-4">
         <Link
           href={`/${locale}/d/${activity.dept_slug}`}
-          className="press inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-ink/70 outline-none hover:text-signal focus-visible:ring-2 focus-visible:ring-signal"
+          className="press -my-2 inline-flex py-2 items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-ink/70 outline-none hover:text-signal focus-visible:ring-2 focus-visible:ring-signal"
         >
           ← {deptName}
           <PendingDot />
@@ -118,7 +154,12 @@ export default async function ActivityPage({
           <h2 id="gallery-title" className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-ink/70">
             {t("activity.gallery")}
           </h2>
-          <div className="-mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0">
+          <div
+            role="group"
+            aria-labelledby="gallery-title"
+            tabIndex={0}
+            className="-mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0"
+          >
             {images.map((galleryImage, index) => (
               <Image
                 key={galleryImage.id}
@@ -172,6 +213,7 @@ export default async function ActivityPage({
               addTicket: t("activity.addTicket"),
               removeOne: t("activity.removeOne"),
               buy: t("activity.buy"),
+              sending: t("activity.sending"),
               buyerName: t("activity.buyerName"),
               buyerPhone: t("activity.buyerPhone"),
               maxPerOrder: t("activity.maxPerOrder"),

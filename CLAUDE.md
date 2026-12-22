@@ -189,12 +189,18 @@ site by marking the order refunded. No self-service refunds in v1.
 
 ---
 
-## 7. Admin panel — exactly five screens
+## 7. Admin panel — a closed list of screens
 
 Everything lives under `/admin`, behind the shared password of §3. The check
 runs in `src/proxy.ts`, *before* the route renders — a layout that declines to
 render its children still lets those children query the database and ship the
 answer inside the response payload.
+
+**Summary.** `/admin/summary`, the first screen after logging in. Read-only:
+total revenue, units, paid orders and refunds; revenue by month; every activity
+and edition with a link to its Sales screen; the ten latest orders. Revenue
+follows the Sales rule everywhere — paid orders, net of the service fee and of
+refunds — so the figures always add up. No filters and nothing to configure.
 
 **Departments.** The most boring screen in the panel: name in three languages,
 photo, drag to reorder. Nothing else.
@@ -204,7 +210,7 @@ department, title, poster upload, date, location, description, repeatable
 variant rows (name / price / stock / sale window), optional custom question
 rows, and a single **Publish** switch.
 
-**Sales.** No dashboard is ever "created". One route, `/admin/sales/{slug}`,
+**Sales.** No per-activity dashboard is ever "created". One route, `/admin/sales/{slug}`,
 renders for whichever activity is passed to it — so a dashboard exists the
 moment an activity does and is gone when it is. Shows sold, revenue, remaining,
 and the buyer list.
@@ -228,7 +234,7 @@ camera is the convenience, not the requirement.
 
 The same screen searches buyers by name or email. Someone turning up without
 their code is the most common incident there is, and the door is where that
-conversation happens — so the fix belongs there, not on a sixth screen.
+conversation happens — so the fix belongs there, not on a screen of its own.
 
 **Pickup.** For merch: search a name, tick collected.
 
@@ -239,7 +245,7 @@ invalidate codes people are holding on their phones. Activities with zero
 orders delete normally. Departments containing activities cannot be deleted
 either.
 
-Anything not on these five screens is deliberately a developer request. The
+Anything not on these screens is deliberately a developer request. The
 failure mode for student projects is an admin panel flexible enough for someone
 to break the site with it.
 
@@ -284,6 +290,9 @@ poster header of the department page. Sells the concept, fiddly to build.
 --deep:    #B81E14;  /* pressed/hover state of signal */
 --sand:    #DCCDB8;  /* hairlines, seams, disabled */
 ```
+
+One exception, in the admin only: `--color-valid` (`#1E6B3A`) fills the Door
+screen when a ticket is valid. Never use it on the public site.
 
 **Type** — three roles, all free on Google Fonts.
 
@@ -358,7 +367,7 @@ Cartell department page, Història clínica activity page. Real data from D1.
 Trilingual routing with Catalan fallback. This is the milestone to look at
 together before going further.
 
-**4 — Admin panel.** Shared-password gate on `/admin` per §3. Five screens per
+**4 — Admin panel.** Shared-password gate on `/admin` per §3. Screens per
 §7. Departments, Activities with Duplicate, Sales, Door, Pickup. Deletion
 blocked per the rule in §7.
 
