@@ -97,7 +97,7 @@ export default function DepartmentGrid({
                 unoptimized
               />
             )}
-            <span className="font-mono text-[0.65rem] tracking-widest text-ink/40">{frame}</span>
+            <span className="font-mono text-[0.65rem] tracking-widest text-ink/70">{frame}</span>
             <span
               data-ring-target={department.id}
               className="relative flex flex-1 items-center justify-center px-1 text-center"
@@ -106,7 +106,7 @@ export default function DepartmentGrid({
                 {department.name}
               </span>
             </span>
-            <span className="mt-1 flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-widest">
+            <span className="mt-1 flex items-center justify-between gap-2 font-mono text-[0.6rem] uppercase tracking-widest">
               <span className="text-ink/60">{department.name}</span>
               <span className="flex items-center gap-1.5">
                 <span className={open ? "text-signal" : "text-ink/70"}>

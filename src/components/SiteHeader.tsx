@@ -7,9 +7,11 @@ import type { Locale } from "@/lib/locales";
 export default function SiteHeader({
   locale,
   departments,
+  labels,
 }: {
   locale: Locale;
   departments: DepartmentNavItem[];
+  labels: { departments: string; instagram: string; language: string };
 }) {
   return (
     <header className="sticky top-0 z-20 border-b border-sand bg-bone/95 backdrop-blur-sm">
@@ -22,7 +24,7 @@ export default function SiteHeader({
             href="https://www.instagram.com/xivarriudg/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram de XIVARRI (s'obre en una pestanya nova)"
+            aria-label={labels.instagram}
             className="rounded-sm p-1 text-ink/60 outline-none hover:text-signal focus-visible:ring-2 focus-visible:ring-signal"
           >
             <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -31,10 +33,10 @@ export default function SiteHeader({
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
             </svg>
           </a>
-          <LanguageSwitcher currentLocale={locale} />
+          <LanguageSwitcher currentLocale={locale} label={labels.language} />
         </div>
       </div>
-      <DepartmentNav locale={locale} departments={departments} />
+      <DepartmentNav locale={locale} departments={departments} label={labels.departments} />
     </header>
   );
 }

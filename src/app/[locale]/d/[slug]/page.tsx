@@ -56,12 +56,12 @@ export default async function DepartmentPage({
   )?.id;
 
   return (
-    <div className="pb-16">
+    <div className="overflow-x-clip pb-16">
       {/* Back to the contact sheet. */}
       <div className="px-5 pt-4">
         <Link
           href={`/${locale}`}
-          className="press inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-ink/70 outline-none hover:text-signal focus-visible:ring-2 focus-visible:ring-signal"
+          className="press -my-2 inline-flex py-2 items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-ink/70 outline-none hover:text-signal focus-visible:ring-2 focus-visible:ring-signal"
         >
           ← {t("department.back")}
           <PendingDot />

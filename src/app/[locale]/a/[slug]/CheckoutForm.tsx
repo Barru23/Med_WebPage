@@ -50,6 +50,7 @@ export interface CheckoutStrings {
   buyerName: string;
   buyerPhone: string;
   modalitats: string;
+  sending: string;
   soldOut: string;
   yourDetails: string;
 }
@@ -215,7 +216,7 @@ export default function CheckoutForm({
                   <button
                     type="button"
                     onClick={() => setLines((prev) => prev.filter((l) => l.uid !== line.uid))}
-                    className="font-mono text-[0.65rem] uppercase tracking-widest text-signal"
+                    className="-m-2 p-2 font-mono text-[0.65rem] uppercase tracking-widest text-signal"
                   >
                     {strings.removeOne}
                   </button>
@@ -224,6 +225,7 @@ export default function CheckoutForm({
 
               <select
                 className="admin-select mt-2"
+                aria-label={`${strings.modalitats} #${i + 1}`}
                 value={line.variantId}
                 onChange={(e) =>
                   setLines((prev) =>
@@ -286,15 +288,15 @@ export default function CheckoutForm({
         <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
           <label className="block">
             <span className="admin-label">{strings.buyerName} *</span>
-            <input className="admin-input" name="buyer_name" required />
+            <input className="admin-input" name="buyer_name" autoComplete="name" required />
           </label>
           <label className="block">
             <span className="admin-label">Email *</span>
-            <input className="admin-input" name="buyer_email" type="email" required />
+            <input className="admin-input" name="buyer_email" type="email" autoComplete="email" required />
           </label>
           <label className="block">
             <span className="admin-label">{strings.buyerPhone}</span>
-            <input className="admin-input" name="buyer_phone" type="tel" />
+            <input className="admin-input" name="buyer_phone" type="tel" autoComplete="tel" />
           </label>
         </div>
       </div>
@@ -325,7 +327,7 @@ export default function CheckoutForm({
           type="checkbox"
           name="terms_accepted"
           required
-          className="mt-0.5 shrink-0"
+          className="h-5 w-5 shrink-0"
         />
         <span>
           {strings.termsAccept.split(/(\{terms\}|\{privacy\})/).map((part, i) => {
@@ -364,14 +366,14 @@ export default function CheckoutForm({
             type="checkbox"
             name="sensitive_consent"
             required
-            className="mt-0.5 shrink-0"
+            className="h-5 w-5 shrink-0"
           />
           <span>{strings.sensitiveConsent}</span>
         </label>
       )}
 
       <div className="flex items-center gap-4">
-        <SubmitButton className="admin-btn admin-btn-primary text-base" pendingText="Enviant…">
+        <SubmitButton className="admin-btn admin-btn-primary text-base" pendingText={strings.sending}>
           {strings.buy} · {formatPrice(charged, locale)}
         </SubmitButton>
       </div>

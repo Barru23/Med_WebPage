@@ -19,7 +19,7 @@ export default function SizeGuideModal({
     <>
       <button
         type="button"
-        className="font-mono text-xs uppercase tracking-widest text-signal underline decoration-sand underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-signal"
+        className="-my-2 py-2 font-mono text-xs uppercase tracking-widest text-signal underline decoration-sand underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-signal"
         onClick={() => dialogRef.current?.showModal()}
       >
         {strings.title}
@@ -35,7 +35,7 @@ export default function SizeGuideModal({
         <div className="p-5">
           <div className="flex items-start justify-between gap-4">
             <h2 id="size-guide-title" className="font-display text-3xl">{strings.title}</h2>
-            <button type="button" className="font-mono text-xs uppercase tracking-widest outline-none focus-visible:ring-2 focus-visible:ring-signal" onClick={() => dialogRef.current?.close()}>{strings.close}</button>
+            <button type="button" className="-m-2 p-2 font-mono text-xs uppercase tracking-widest outline-none focus-visible:ring-2 focus-visible:ring-signal" onClick={() => dialogRef.current?.close()}>{strings.close}</button>
           </div>
           <p className="mt-2 text-sm text-ink/65">{strings.note}</p>
           {rows.length > 0 && (

@@ -99,7 +99,7 @@ export default async function ActivityPage({
       <div className="pt-4">
         <Link
           href={`/${locale}/d/${activity.dept_slug}`}
-          className="press inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-ink/70 outline-none hover:text-signal focus-visible:ring-2 focus-visible:ring-signal"
+          className="press -my-2 inline-flex py-2 items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-ink/70 outline-none hover:text-signal focus-visible:ring-2 focus-visible:ring-signal"
         >
           ← {deptName}
           <PendingDot />
@@ -154,7 +154,12 @@ export default async function ActivityPage({
           <h2 id="gallery-title" className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-ink/70">
             {t("activity.gallery")}
           </h2>
-          <div className="-mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0">
+          <div
+            role="group"
+            aria-labelledby="gallery-title"
+            tabIndex={0}
+            className="-mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0"
+          >
             {images.map((galleryImage, index) => (
               <Image
                 key={galleryImage.id}
@@ -208,6 +213,7 @@ export default async function ActivityPage({
               addTicket: t("activity.addTicket"),
               removeOne: t("activity.removeOne"),
               buy: t("activity.buy"),
+              sending: t("activity.sending"),
               buyerName: t("activity.buyerName"),
               buyerPhone: t("activity.buyerPhone"),
               maxPerOrder: t("activity.maxPerOrder"),
