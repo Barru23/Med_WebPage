@@ -1,5 +1,17 @@
 import { getDb } from "@/lib/db";
 import { AVAIL_EXPR, SOLD_FROM_ORDERS } from "@/lib/availability";
+import { utcToWallTime } from "@/lib/time";
+import {
+  ACTIVITIES_SQL,
+  HOURS_SQL,
+  RECENT_SQL,
+  TOTALS_SQL,
+  byMonth,
+  type MonthRow,
+  type SummaryActivity,
+  type SummaryOrder,
+  type SummaryTotals,
+} from "@/lib/admin/summary";
 
 // Admin-facing reads: unlike src/lib/queries.ts these ignore `published` and
 // sale windows — admins need to see and edit everything, live or not.
@@ -281,6 +293,28 @@ export async function getSales(
     revenue_cents: totals?.revenue_cents ?? 0,
     remaining: remainingRow?.remaining ?? 0,
     buyers,
+  };
+}
+
+/** Everything sold so far, across activities and editions (Resum screen). */
+export async function getSummary(): Promise<{
+  totals: SummaryTotals;
+  activities: SummaryActivity[];
+  months: MonthRow[];
+  recent: SummaryOrder[];
+}> {
+  const db = await getDb();
+  const [totals, activities, hours, recent] = await Promise.all([
+    db.prepare(TOTALS_SQL).first<SummaryTotals>(),
+    db.prepare(ACTIVITIES_SQL).all<SummaryActivity>(),
+    db.prepare(HOURS_SQL).all<{ hour: string; orders: number; revenue_cents: number }>(),
+    db.prepare(RECENT_SQL).all<SummaryOrder>(),
+  ]);
+  return {
+    totals: totals ?? { orders: 0, units: 0, revenue_cents: 0, refunded_cents: 0 },
+    activities: activities.results,
+    months: byMonth(hours.results, utcToWallTime),
+    recent: recent.results,
   };
 }
 

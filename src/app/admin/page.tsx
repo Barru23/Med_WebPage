@@ -3,5 +3,5 @@ import { requireAdminPage } from "@/lib/auth";
 
 export default async function AdminIndex() {
   await requireAdminPage();
-  redirect("/admin/departments");
+  redirect("/admin/summary");
 }
