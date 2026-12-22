@@ -7,7 +7,8 @@ import { formatPrice } from "@/lib/format";
 import { serviceFeeCents } from "@/lib/fees";
 import { effectiveMaxPerOrder } from "@/lib/orders";
 import SubmitButton from "@/components/admin/SubmitButton";
-import { pick, type Locale } from "@/lib/i18n";
+import { pick } from "@/lib/pick";
+import type { Locale } from "@/lib/locales";
 import type { Variant, Field } from "@/lib/queries";
 
 interface TicketLine {

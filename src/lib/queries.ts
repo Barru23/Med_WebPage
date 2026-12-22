@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { getDb } from "@/lib/db";
 import {
   AVAIL_EXPR,
@@ -122,8 +123,9 @@ export interface ActivityPage {
   sizeGuide: SizeGuideRow[];
 }
 
-/** Home: every department, with a count of its currently-open activities. */
-export async function listDepartments(): Promise<DepartmentTile[]> {
+/** Home: every department, with a count of its currently-open activities.
+ *  `cache` here and below: layout, metadata and page share one read. */
+export const listDepartments = cache(async (): Promise<DepartmentTile[]> => {
   const db = await getDb();
   const { results } = await db
     .prepare(
@@ -140,7 +142,7 @@ export async function listDepartments(): Promise<DepartmentTile[]> {
     )
     .all<DepartmentTile>();
   return results;
-}
+});
 
 /** Home strip: activities on sale right now, across all departments. */
 export async function listOnSale(): Promise<OnSaleItem[]> {
@@ -160,9 +162,9 @@ export async function listOnSale(): Promise<OnSaleItem[]> {
 }
 
 /** Department page: the department plus its published activities. */
-export async function getDepartmentBySlug(
+export const getDepartmentBySlug = cache(async (
   slug: string,
-): Promise<DepartmentPage | null> {
+): Promise<DepartmentPage | null> => {
   const db = await getDb();
   const department = await db
     .prepare(
@@ -191,7 +193,7 @@ export async function getDepartmentBySlug(
     .all<DeptActivity>();
 
   return { department, activities };
-}
+});
 
 export interface TicketPage {
   ticket_code: string;
@@ -278,9 +280,9 @@ export async function getOrderReceipt(orderId: string): Promise<OrderReceipt | n
 }
 
 /** Activity page: the activity, its department, variants and custom fields. */
-export async function getActivityBySlug(
+export const getActivityBySlug = cache(async (
   slug: string,
-): Promise<ActivityPage | null> {
+): Promise<ActivityPage | null> => {
   const db = await getDb();
   const activity = await db
     .prepare(
@@ -340,4 +342,4 @@ export async function getActivityBySlug(
   }
 
   return { activity, variants, fields, images, sizeGuide };
-}
+});
