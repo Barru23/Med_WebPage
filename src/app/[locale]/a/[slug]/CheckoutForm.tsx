@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useId, useState } from "react";
+import { useActionState, useId, useRef, useState } from "react";
 import { submitOrder, type CheckoutState } from "@/lib/actions/checkout";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
@@ -86,6 +86,10 @@ export default function CheckoutForm({
       ? [{ uid: `${uidBase}-0`, variantId: buyableVariants[0].id, answers: {} }]
       : [],
   );
+
+  // Counts up and never reuses a number: numbering by list length gave two
+  // people the same uid after a removal, and typing in one edited both.
+  const nextLine = useRef(1);
 
   if (buyableVariants.length === 0) {
     return <p className="font-mono text-sm text-ink/70">{strings.soldOut}</p>;
@@ -260,12 +264,13 @@ export default function CheckoutForm({
           {!capReached && (
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                const uid = `${uidBase}-${nextLine.current++}`;
                 setLines((prev) => [
                   ...prev,
-                  { uid: `${uidBase}-${prev.length}`, variantId: buyableVariants[0].id, answers: {} },
-                ])
-              }
+                  { uid, variantId: buyableVariants[0].id, answers: {} },
+                ]);
+              }}
               className="admin-btn self-start text-sm"
             >
               + {strings.addTicket}
