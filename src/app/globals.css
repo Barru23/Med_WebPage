@@ -15,6 +15,9 @@
   --color-deep: #b81e14; /* pressed / hover state of signal */
   --color-sand: #dccdb8; /* hairlines, seams, disabled */
 
+  /* The one exception, never on the public site: "let them in" at the door. */
+  --color-valid: #1e6b3a;
+
   /* ---- Type — three roles (four faces). Loaded in layout.tsx via
          next/font, which sets the --font-* variables referenced here. ------ */
   --font-display: var(--font-bodoni); /* Bodoni Moda — huge, bleeds off edge */

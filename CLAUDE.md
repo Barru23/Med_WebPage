@@ -291,6 +291,9 @@ poster header of the department page. Sells the concept, fiddly to build.
 --sand:    #DCCDB8;  /* hairlines, seams, disabled */
 ```
 
+One exception, in the admin only: `--color-valid` (`#1E6B3A`) fills the Door
+screen when a ticket is valid. Never use it on the public site.
+
 **Type** — three roles, all free on Google Fonts.
 
 - Display: **Bodoni Moda** — the high-contrast Didone of the "XIVARRI" lockup.
