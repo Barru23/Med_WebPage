@@ -73,6 +73,10 @@ body {
   transform: translateY(-0.3rem);
 }
 
+.seam-panel::before {
+  content: attr(data-word);
+}
+
 /* Seam grid: three vertical panels, hairline seams in --sand.
    Used behind a Bodoni word so it reads as a single word sliced in three. */
 .seam-rules {

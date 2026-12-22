@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale } from "@/lib/i18n";
+import type { Metadata } from "next";
+import { getT, isLocale } from "@/lib/i18n";
+import { publicMetadata, summarise } from "@/lib/seo";
 import {
   LEGAL_NAV,
   LEGAL_PLACEHOLDER_CONTROLLER,
@@ -17,11 +19,18 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ doc: string }>;
-}) {
-  const { doc } = await params;
+  params: Promise<{ locale: string; doc: string }>;
+}): Promise<Metadata> {
+  const { locale, doc } = await params;
   const found = getLegalDoc(doc);
-  return { title: found ? `${found.title} · XIVARRI` : "XIVARRI" };
+  if (!isLocale(locale) || !found) return {};
+  return publicMetadata({
+    locale,
+    path: `/legal/${found.slug}`,
+    title: `${found.title} · XIVARRI, Medicina UdG`,
+    description: summarise(found.intro ?? found.title),
+    catalanOnly: true,
+  });
 }
 
 export default async function LegalPage({
@@ -46,8 +55,8 @@ export default async function LegalPage({
       );
 
   return (
-    <div className="mx-auto max-w-2xl px-5 py-10">
-      <nav className="flex flex-wrap gap-x-4 gap-y-1 border-b border-sand pb-4 font-mono text-[0.65rem] uppercase tracking-widest">
+    <div lang="ca" className="mx-auto max-w-2xl px-5 py-10">
+      <nav aria-label={getT("ca")("a11y.legal")} className="flex flex-wrap gap-x-4 border-b border-sand pb-3 font-mono text-[0.65rem] uppercase tracking-widest">
         {LEGAL_NAV.map((item) => (
           <Link
             key={item.slug}
@@ -55,8 +64,8 @@ export default async function LegalPage({
             aria-current={item.slug === found.slug ? "page" : undefined}
             className={
               item.slug === found.slug
-                ? "text-signal"
-                : "text-ink/70 outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-signal"
+                ? "inline-block py-1 text-signal"
+                : "inline-block py-1 text-ink/70 outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-signal"
             }
           >
             {item.label}

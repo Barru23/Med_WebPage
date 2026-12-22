@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { getT, isLocale, type Locale } from "@/lib/i18n";
+import type { Metadata } from "next";
+import { defaultLocale, getT, isLocale, pick, type Locale } from "@/lib/i18n";
 import { getTicketByCode } from "@/lib/queries";
 import { qrSvg } from "@/lib/qr";
 import { formatDate } from "@/lib/format";
@@ -7,14 +8,17 @@ import { Stamp } from "@/components/marks";
 
 export const dynamic = "force-dynamic";
 
-function pickField(
-  row: Record<string, string | null>,
-  base: string,
-  locale: Locale,
-): string {
-  const localized = row[`${base}_${locale}`];
-  if (typeof localized === "string" && localized.trim() !== "") return localized;
-  return row[`${base}_ca`] ?? "";
+// Buyer names live here: keep it out of search engines.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: getT(isLocale(locale) ? locale : defaultLocale)("meta.ticketTitle"),
+    robots: { index: false, follow: false },
+  };
 }
 
 export default async function TicketPage({
@@ -36,24 +40,8 @@ export default async function TicketPage({
     );
   }
 
-  const activityTitle = pickField(
-    {
-      activity_title_ca: ticket.activity_title_ca,
-      activity_title_es: ticket.activity_title_es,
-      activity_title_en: ticket.activity_title_en,
-    },
-    "activity_title",
-    l,
-  );
-  const variantName = pickField(
-    {
-      variant_name_ca: ticket.variant_name_ca,
-      variant_name_es: ticket.variant_name_es,
-      variant_name_en: ticket.variant_name_en,
-    },
-    "variant_name",
-    l,
-  );
+  const activityTitle = pick(ticket, "activity_title", l);
+  const variantName = pick(ticket, "variant_name", l);
 
   const pending = ticket.order_status === "pending";
   const disputed = ticket.dispute_status === "open";
